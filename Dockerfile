@@ -4,26 +4,26 @@ LABEL org.opencontainers.image.source=https://github.com/waresnew/ai-sandbox
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    bubblewrap \
-    ca-certificates \
-    curl \
-    git \
-    less \
-    procps \
-    unzip \
-    zip \
-    wget \
-    jq \
-    ripgrep \
-    fd-find \
-    build-essential \
-    kitty-terminfo \
-    valgrind \
+        bubblewrap \
+        ca-certificates \
+        curl \
+        git \
+        less \
+        procps \
+        unzip \
+        zip \
+        wget \
+        jq \
+        ripgrep \
+        fd-find \
+        build-essential \
+        kitty-terminfo \
+        valgrind \
     && rm -rf /var/lib/apt/lists/*
 
 RUN curl -LsSf \
-    "https://github.com/kovidgoyal/kitty/releases/latest/download/kitten-linux-${TARGETARCH}" \
-    -o /usr/local/bin/kitten \
+        "https://github.com/kovidgoyal/kitty/releases/latest/download/kitten-linux-${TARGETARCH}" \
+        -o /usr/local/bin/kitten \
     && chmod +x /usr/local/bin/kitten
 
 RUN useradd --create-home --shell /bin/bash agent
