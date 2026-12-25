@@ -1,4 +1,4 @@
-FROM debian:trixie-slim
+FROM debian:forky-slim
 ARG TARGETARCH
 LABEL org.opencontainers.image.source=https://github.com/waresnew/ai-sandbox
 
